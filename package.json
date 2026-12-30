@@ -1,0 +1,4 @@
+{"name":"nghe-an-taxi","private":true,"version":"1.0.0","type":"module",
+"scripts":{"dev":"vite","build":"vite build","preview":"vite preview","shot":"node tools/shot.mjs","test":"node tools/simtest.mjs","single":"node tools/single.mjs","assets":"node tools/fetch-assets.mjs"},
+"dependencies":{"three":"^0.188.0","@fontsource/be-vietnam-pro":"^5.0.0"},
+"devDependencies":{"vite":"^7.0.0","puppeteer-core":"^24.0.0"}}

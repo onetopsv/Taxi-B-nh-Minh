@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Nghệ An Taxi</title>
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;touch-action:none}
+  html,body{height:100%;overflow:hidden;background:#0d1217;font-family:'Be Vietnam Pro',sans-serif;color:#fff}
+  canvas{display:block;width:100%;height:100%}
+  .hud{position:fixed;top:max(12px,env(safe-area-inset-top));padding:8px 14px;border-radius:12px;background:#0b1319a8;backdrop-filter:blur(8px)}
+  #title{left:12px;max-width:62vw} #title b{display:block;font-size:15px;color:#5fe3d3} #title span{font-size:12px;opacity:.9}
+  #meter{right:12px;text-align:right} #clock{right:12px;top:82px;font-size:12px} #signal{position:fixed;right:12px;bottom:118px;background:#101820d9;padding:8px 11px;border-radius:10px;font-size:12px;text-align:right} #signal b{color:#f4d36a} #violation{display:none;position:fixed;right:12px;bottom:160px;background:#b51f25;padding:8px 12px;border-radius:8px;font-weight:800;animation:blink .5s infinite alternate}@keyframes blink{to{opacity:.25}} #kmh{font-size:30px;font-weight:800;line-height:1} #meter small{font-size:11px;opacity:.75;display:block}
+  #bar{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px;pointer-events:none}
+  .row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;pointer-events:auto}
+  button{font:600 12px 'Be Vietnam Pro',sans-serif;color:#fff;background:#0b1319b8;border:1px solid #ffffff30;border-radius:9px;padding:7px 10px;cursor:pointer}
+  button.on{background:#0c8f83e0;border-color:#6ff0df}
+  kbd{font:600 10px monospace;opacity:.65;margin-right:5px}
+  .drive,#more{display:none}
+  .touch kbd{display:none}
+  .touch #more{display:inline-block}
+  .touch #tech{display:none;max-width:420px;background:#0b1319d0;padding:8px;border-radius:12px}
+  .touch.panel #tech{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .touch .drive{display:flex;position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));gap:10px}
+  .drive button{width:66px;height:66px;border-radius:50%;font-size:26px}
+  #steer{left:14px} #pedal{right:14px;flex-direction:column}
+  @media (orientation:landscape) and (max-height:520px){ .touch .drive{bottom:62px} .drive button{width:58px;height:58px} .touch button{padding:6px 8px} }
+  .hidden .hud,.hidden #tech,.hidden #bar button:not([data-a=hide]){display:none}
+  #loading{position:fixed;inset:0;display:grid;place-items:center;background:#0d1217;font-size:16px;z-index:9;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div class="hud" id="title"><b>Taxi điện · Nghệ An Taxi</b><span id="scene"></span></div>
+<div class="hud" id="clock">17:00 · <button id="hour" style="padding:3px 8px">Giờ</button></div>\n<div id="signal">ĐÈN GIAO THÔNG · <b>ĐANG ĐỎ</b> · 22s</div><div id="violation">VƯỢT ĐÈN ĐỎ</div>\n<div class="hud" id="meter"><span id="kmh">0</span><small>km/h · <span id="fps">– fps</span></small></div>
+<div class="drive" id="steer"><button data-k="arrowleft" aria-label="Rẽ trái">◀</button><button data-k="arrowright" aria-label="Rẽ phải">▶</button></div>
+<div class="drive" id="pedal"><button data-k=" " aria-label="Còi">📣</button><button data-k="arrowup" aria-label="Ga">▲</button><button data-k="arrowdown" aria-label="Phanh">▼</button></div>
+<div id="bar">
+  <div class="row" id="tech"></div>
+  <div class="row">
+    <button data-a="next">Đổi cảnh <kbd>P</kbd></button>
+    <button data-a="ba">Trước / Sau <kbd>T</kbd></button>
+    <button data-a="auto" class="on">Tự lái <kbd>F</kbd></button>
+    <button data-a="sound" class="on">Âm thanh <kbd>M</kbd></button>
+    <button data-a="hide">Ẩn nút <kbd>H</kbd></button>
+    <button data-a="panel" id="more">12 kỹ thuật</button>
+  </div>
+</div>
+<div id="loading">Đang dựng phố Nghệ An…</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
